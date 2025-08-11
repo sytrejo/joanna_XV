@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css?family=Dancing+Script|Lato&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Dancing Script', cursive; /* Cursive font for better spacing */
+    background-color: #111; /* Darker black background */
+    color: #fff; /* White text for readability */
+    overflow-x: hidden;
+    margin: 0;
+    font-size: 18px; /* Base font size increased */
+}
+
+.container {
+    background-color: #030303; /* Darker container background */
+    transform-origin: top left;
+    transition: transform 0.5s linear;
+    width: 100vw;
+    min-height: 100vh;
+    padding: 50px;
+}
+
+.container.show-nav {
+    transform: rotate(-20deg);
+}
+
+.circle-container {
+    position: fixed;
+    top: -100px;
+    left: -100px;
+}
+
+.circle {
+    background-color: #FFEA00; /* Light Gold for the menu circle */
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.5s linear;
+}
+
+.container.show-nav .circle {
+    transform: rotate(-70deg);
+}
+
+.circle button {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 100px;
+    background: transparent;
+    border: 0;
+    font-size: 26px; 
+    color: #060606; /* Dark text for buttons */
+}
+
+.circle button:focus {
+    outline: none;
+}
+
+.circle button#open {
+    left: 60%;
+}
+
+.circle button#close {
+    top: 60%;
+    transform: rotate(90deg);
+    transform-origin: top left;
+}
+
+.container.show-nav + nav li {
+  transform: translateX(0);
+  transition-delay: 0.3s;
+}
+
+nav {
+    position: fixed;
+    bottom: 40px;
+    left: 0;
+    z-index: 100;
+    padding-left: 30px; /* Add padding to the left */
+}
+
+nav ul {
+    list-style-type: none;
+    padding-left: 30px; /* Add padding to the left */
+}
+
+nav ul li {
+    text-transform: uppercase;
+    color: #fff; /* White text for navigation */
+    margin: 40px 0;
+    transform: translateX(-100%); /* Initially off-screen */
+    transition: transform 0.4s ease-in;
+}
+
+nav ul li i {
+    font-size: 30px; /* Increased icon size */
+    margin-right: 10px;
+}
+
+nav ul li + li {
+    margin-left: 15px; /* Spacing between list items */
+    transform: translateX(-150%); /* Initially off-screen */
+}
+
+nav a{
+    color: #FFEA00; /* Light Gold for links */
+    text-decoration: none;
+    transition: all 0.5s;
+}
+
+nav a {
+    color: #FFEA00; /* Light Gold for links */
+    text-decoration: none;
+    transition: all 0.5s;
+    font-size: 20px; /* Increased link font size */
+}
+
+nav a:hover {
+    color: #DC143C; /* Crimson Red on hover */
+    font-weight: bold;
+}
+
+.content {
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+.content h1 {
+    margin: 0;
+    color: #DC143C; /* Crimson Red for heading */
+    font-size: 36px; /* Increased heading font size */
+}
+
+.content small {
+    color: #FFEA00; /* Light Gold for small text */
+    font-style: italic;
+    font-size: 18px; /* Increased small text size */
+}
+
+.content p {
+    color: #fff; /* White text for paragraphs */
+    line-height: 1.6; /* Slightly increased line height for better readability */
+    font-size: 18px; /* Increased paragraph font size */
+}
+
+.content img {
+    max-width: 100%;
+}
+
+.court-member-pair {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px; /* Spacing between pairs */
+}
+
+.court-member {
+    display: flex;
+    align-items: center;
+    width: 48%; /* Adjust width to fit two columns */
+}
+
+.court-member img {
+    border-radius: 50%;
+    width: 100px; /* Fixed size for images */
+    height: 100px; /* Fixed size for images */
+    margin-right: 20px;
+}
+
+.court-member div {
+    max-width: 600px;
+}
+
+.court-member h2 {
+    margin: 0;
+    font-size: 24px; /* Increased name font size */
+    color: #FFEA00; /* Light Gold for names */
+}
+
+.court-member p {
+    color: #fff; /* White text for bios */
+    font-size: 16px; /* Bio font size */
+}
+
+.carousel {
+    position: relative;
+    max-width: 600px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.carousel-images {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-image {
+    min-width: 100%;
+    border-radius: 10px; /* Optional: for rounded corners */
+}
+
+.carousel-buttons {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.carousel-button {
+    background-color: rgba(255, 255, 255, 0.7); /* Semi-transparent background */
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.family-photo {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.family-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; /* Optional: for rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Optional: for shadow effect */
+}
+
+.map-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.map-container iframe {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; /* Optional: for rounded corners */
+}
+
+/* Base styles remain the same */
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px; /* Reduced padding for smaller screens */
+    }
+
+    .circle {
+        height: 150px; /* Smaller circle */
+        width: 150px; /* Smaller circle */
+    }
+
+    .circle button {
+        font-size: 20px; /* Smaller button text */
+        height: 80px; /* Smaller button */
+    }
+
+    nav ul li {
+        margin: 20px 0; /* Reduced margin between nav items */
+    }
+
+    .content h1 {
+        font-size: 28px; /* Smaller heading */
+    }
+
+    .content p {
+        font-size: 16px; /* Smaller paragraph font size */
+    }
+
+    .court-member {
+        width: 100%; /* Full width for court member pairs */
+        flex-direction: column; /* Stack items vertically */
+        align-items: flex-start; /* Align items to the start */
+    }
+
+    .court-member img {
+        width: 80px; /* Smaller images */
+        height: 80px; /* Smaller images */
+    }
+
+    .carousel {
+        max-width: 100%; /* Full width for carousel */
+    }
+
+    .carousel-button {
+        padding: 8px; /* Smaller buttons */
+    }
+}
+
+@media (max-width: 480px) {
+    .circle {
+        height: 120px; /* Even smaller circle */
+        width: 120px; /* Even smaller circle */
+    }
+
+    .circle button {
+        font-size: 18px; /* Smaller button text */
+        height: 60px; /* Smaller button */
+    }
+
+    .content h1 {
+        font-size: 24px; /* Smaller heading */
+    }
+
+    .content p {
+        font-size: 14px; /* Smaller paragraph font size */
+    }
+
+    nav ul li {
+        margin: 10px 0; /* Further reduced margin */
+    }
+}
+
+
+
+
